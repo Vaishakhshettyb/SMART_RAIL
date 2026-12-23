@@ -220,7 +220,7 @@ class Handler(BaseHTTPRequestHandler):
             self.reply(500, {'error': str(e)})
 
     def proxy_overpass(self, raw):
-        """Forward the frontend's Overpass request through this backend."""
+        """Try multiple Overpass servers if one is unavailable."""
 
         try:
             form = urllib.parse.parse_qs(
@@ -240,41 +240,98 @@ class Handler(BaseHTTPRequestHandler):
                 {'data': query}
             ).encode('utf-8')
 
-            request = urllib.request.Request(
+            servers = [
                 'https://overpass-api.de/api/interpreter',
-                data=payload,
-                headers={
-                    'Content-Type': 'application/x-www-form-urlencoded',
-                    'User-Agent': 'SmartRail/1.0 railway route planner'
-                },
-                method='POST'
-            )
+                'https://overpass.private.coffee/api/interpreter',
+                'https://maps.mail.ru/osm/tools/overpass/api/interpreter'
+            ]
 
-            with urllib.request.urlopen(request, timeout=180) as response:
-                result = response.read(60_000_000)
-                self.reply(
-                    response.status,
-                    result.decode('utf-8'),
-                    'application/json'
-                )
+            errors = []
 
-        except urllib.error.HTTPError as e:
-            error_body = e.read().decode('utf-8', errors='replace')
-            self.reply(
-                e.code,
-                {'error': 'Overpass server error', 'details': error_body}
-            )
+            for server in servers:
+                try:
+                    request = urllib.request.Request(
+                        server,
+                        data=payload,
+                        headers={
+                            'Content-Type': 'application/x-www-form-urlencoded',
+                            'User-Agent': 'SmartRail/1.0 railway route planner'
+                        },
+                        method='POST'
+                    )
 
-        except urllib.error.URLError as e:
-            self.reply(
+                    with urllib.request.urlopen(request, timeout=120) as response:
+                        result = response.read(60_000_000)
+
+                        # Confirm that the response contains valid JSON.
+                        json.loads(result)
+
+                        print(
+                            'Railway data loaded from:',
+                            server,
+                            flush=True
+                        )
+
+                        return self.reply(
+                            response.status,
+                            result.decode('utf-8'),
+                            'application/json'
+                        )
+
+                except urllib.error.HTTPError as e:
+                    details = e.read().decode(
+                        'utf-8', errors='replace'
+                    )[:1000]
+
+                    errors.append(
+                        '%s returned HTTP %s: %s'
+                        % (server, e.code, details)
+                    )
+
+                    # Try another server for rate limits and server errors.
+                    if 400 <= e.code < 500 and e.code != 429:
+                        return self.reply(
+                            e.code,
+                            {
+                                'error': 'Overpass rejected the query',
+                                'details': details
+                            }
+                        )
+
+                    print(
+                        'Overpass server failed:',
+                        server,
+                        e.code,
+                        flush=True
+                    )
+
+                except (
+                    urllib.error.URLError,
+                    TimeoutError,
+                    OSError,
+                    ValueError
+                ) as e:
+                    errors.append('%s: %s' % (server, str(e)))
+
+                    print(
+                        'Overpass connection failed:',
+                        server,
+                        str(e),
+                        flush=True
+                    )
+
+            return self.reply(
                 502,
-                {'error': 'Could not connect to Overpass', 'details': str(e)}
+                {
+                    'error': 'All Overpass servers are currently unavailable',
+                    'details': errors
+                }
             )
 
-        except (TimeoutError, OSError) as e:
-            self.reply(
-                502,
-                {'error': 'Railway data request failed', 'details': str(e)}
+        except (UnicodeDecodeError, ValueError) as e:
+            return self.reply(
+                400,
+                {'error': 'Invalid Overpass request', 'details': str(e)}
             )
 
     def do_OPTIONS(self):
@@ -319,7 +376,7 @@ class Handler(BaseHTTPRequestHandler):
 
         raw = self.rfile.read(size)
 
-        # New endpoint: Overpass railway data proxy
+        # Overpass railway data proxy
         if self.path == '/api/overpass':
             if content_type != 'application/x-www-form-urlencoded':
                 return self.reply(400, {'error': 'Bad request content type'})
