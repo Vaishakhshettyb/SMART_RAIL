@@ -1,5 +1,9 @@
+
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><title>SmartRail preview</title>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SmartRail preview</title>
 <meta name="claude:search" content="Clickable Phase 1 preview of SmartRail, a college railway booking and route navigation project. Search sample trains between Karnataka stations and browse the planned pages. Navy, white and orange travel-booking design.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
@@ -7,7 +11,8 @@
 :root{--bg:#fff;--soft:#f1f5fa;--ink:#10254a;--mute:#56657f;--line:#d5deea;--navy:#10254a;--go:#c25a00;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0c1527;--soft:#142038;--ink:#e8eefb;--mute:#9fb0cc;--line:#2a3a59}}
 :root[data-theme=dark]{color-scheme:dark;--bg:#0c1527;--soft:#142038;--ink:#e8eefb;--mute:#9fb0cc;--line:#2a3a59}
-*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif}
 nav{background:var(--navy);display:flex;flex-wrap:wrap;gap:4px;padding:12px 5%;align-items:center}
 nav b{color:#fff;font-size:1.3rem;font-stretch:125%;margin-right:auto}
@@ -24,27 +29,60 @@ button{font:inherit;cursor:pointer;border-radius:8px;border:1px solid var(--line
 button.go{background:var(--go);border-color:var(--go);color:#fff;font-weight:700}
 :focus-visible{outline:3px solid #f08a2a;outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;border-bottom:1px solid var(--line);padding:14px 0}
-.row strong{margin-right:auto}.mute{color:var(--mute)}
+.row strong{margin-right:auto}
+.mute{color:var(--mute)}
 .two{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
-#routepage{display:flex;height:88vh}#routepage[hidden],#tilemsg[hidden]{display:none}
-aside{width:340px;overflow:auto;border-right:1px solid var(--line)}aside header{background:var(--navy);color:#fff;padding:14px;font-weight:700}
-aside section{padding:14px}aside label{display:block;margin-bottom:8px}aside button{width:100%;margin-bottom:8px}
-.mapbox{flex:1;position:relative;min-width:0}#map{height:100%;background:var(--soft)}#tilemsg{position:absolute;z-index:1000;top:10px;left:55px;right:60px;background:#fff3e6;color:#10254a;padding:10px;border-radius:8px}
-#km{font-size:32px;font-weight:700}ol{list-style:none;padding:0}li{border-left:4px solid #e8710a;padding:5px 12px;cursor:pointer}.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 5px 0 10px}
-.leaflet-container{overflow:hidden;position:relative}.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg{position:absolute;left:0;top:0}
-.leaflet-tile{width:256px;height:256px;max-width:none!important}.leaflet-overlay-pane{z-index:400}.leaflet-popup-pane{z-index:700}.leaflet-popup{position:absolute}.leaflet-popup-content-wrapper{background:#fff;color:#10254a;border-radius:8px;padding:2px 12px}
-.leaflet-top,.leaflet-bottom{position:absolute;z-index:800}.leaflet-top{top:8px}.leaflet-bottom{bottom:0}.leaflet-left{left:8px}.leaflet-right{right:0}.leaflet-control-zoom a{display:block;width:30px;line-height:30px;text-align:center;background:#fff;color:#10254a;text-decoration:none}.leaflet-control-attribution{background:#fffd;color:#10254a;font-size:11px;padding:2px 6px}
+#routepage{display:flex;height:88vh}
+#routepage[hidden],#tilemsg[hidden]{display:none}
+aside{width:340px;overflow:auto;border-right:1px solid var(--line)}
+aside header{background:var(--navy);color:#fff;padding:14px;font-weight:700}
+aside section{padding:14px}
+aside label{display:block;margin-bottom:8px}
+aside button{width:100%;margin-bottom:8px}
+.mapbox{flex:1;position:relative;min-width:0}
+#map{height:100%;background:var(--soft)}
+#tilemsg{position:absolute;z-index:1000;top:10px;left:55px;right:60px;background:#fff3e6;color:#10254a;padding:10px;border-radius:8px}
+#km{font-size:32px;font-weight:700}
+ol{list-style:none;padding:0}
+li{border-left:4px solid #e8710a;padding:5px 12px;cursor:pointer}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin:0 5px 0 10px}
+.leaflet-container{overflow:hidden;position:relative}
+.leaflet-pane,.leaflet-tile,.leaflet-marker-icon,.leaflet-marker-shadow,.leaflet-tile-container,.leaflet-pane>svg{position:absolute;left:0;top:0}
+.leaflet-tile{width:256px;height:256px;max-width:none!important}
+.leaflet-overlay-pane{z-index:400}
+.leaflet-popup-pane{z-index:700}
+.leaflet-popup{position:absolute}
+.leaflet-popup-content-wrapper{background:#fff;color:#10254a;border-radius:8px;padding:2px 12px}
+.leaflet-top,.leaflet-bottom{position:absolute;z-index:800}
+.leaflet-top{top:8px}
+.leaflet-bottom{bottom:0}
+.leaflet-left{left:8px}
+.leaflet-right{right:0}
+.leaflet-control-zoom a{display:block;width:30px;line-height:30px;text-align:center;background:#fff;color:#10254a;text-decoration:none}
+.leaflet-control-attribution{background:#fffd;color:#10254a;font-size:11px;padding:2px 6px}
 @media(max-width:720px){#routepage{flex-direction:column-reverse;height:auto}aside{width:100%}.mapbox{height:55vh;flex:none}}
 #routepage.fs,#demo.fs{position:fixed;inset:0;z-index:2000;height:auto;background:var(--bg);overflow:auto}
-.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.cards div{background:var(--soft);border-top:4px solid #e8710a;border-radius:10px;padding:14px;box-shadow:0 3px 10px #0b1a3918}.cards b{display:block;font-size:1.8rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem}
+th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.cards{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+.cards div{background:var(--soft);border-top:4px solid #e8710a;border-radius:10px;padding:14px;box-shadow:0 3px 10px #0b1a3918}
+.cards b{display:block;font-size:1.8rem}
 </style>
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"></head><body>
-<nav id="nav"></nav><div id="view"></div>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+</head>
+<body>
+<nav id="nav"></nav>
+<div id="view"></div>
 <div id="demo" hidden></div>
-<div id="routepage" hidden><aside>
+
+<div id="routepage" hidden>
+<aside>
 <header>SmartRail route finder</header>
 <section>
-<label>Find a station<input id="q" list="stl"></label><datalist id="stl"></datalist><button id="full">Full screen on/off</button>
+<label>Find a station<input id="q" list="stl"></label>
+<datalist id="stl"></datalist>
+<button id="full">Full screen on/off</button>
 <label>From<select id="from" disabled></select></label>
 <label>To<select id="to" disabled></select></label>
 <button class="go" id="find" disabled>Find route</button>
@@ -55,66 +93,113 @@ aside section{padding:14px}aside label{display:block;margin-bottom:8px}aside but
 <div id="info" aria-live="polite"></div>
 <p><span class="dot" style="background:#15803d"></span>Start<span class="dot" style="background:#b91c1c"></span>End<span class="dot" style="background:#e8710a"></span>Route<span class="dot" style="background:#1d6fd8"></span>Station</p>
 <small>Track and stations come from OpenStreetMap volunteers, not an official Indian Railways source. Distances are measured along the mapped track. A route here does not mean a train runs on it.</small>
-</section></aside>
-<div class="mapbox"><div id="map"></div><p id="tilemsg" role="alert" hidden>Map tiles could not load. Check your connection, your MapTiler key, its allowed origins and your monthly quota.</p></div></div>
+</section>
+</aside>
+<div class="mapbox">
+<div id="map"></div>
+<p id="tilemsg" role="alert" hidden>Map tiles could not load. Check your connection, your MapTiler key, its allowed origins and your monthly quota.</p>
+</div>
+</div>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="/config.js"></script>
 <script id="core">
 const API_BASE=(window.SMART_RAIL_API_URL||'').replace(/\/+$/, '');
 async function api(url,body){
   const r=await fetch(API_BASE+url,body&&{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-  const d=await r.json();if(!r.ok)throw Error(d.error);return d;
+  const d=await r.json();
+  if(!r.ok)throw Error(d.error);
+  return d;
 }
 </script>
+
 <script>
 const S={MYS:'Mysuru Jn',MYA:'Mandya',RMGM:'Ramanagara',SBC:'KSR Bengaluru',HAS:'Hassan',ASK:'Arsikere',RRB:'Birur',SMET:'Shivamogga',UBL:'Hubballi',MAQ:'Mangaluru'};
 const T=[['Mysuru–Bengaluru Express','MYS MYA RMGM SBC'],['Bengaluru–Mysuru Express','SBC RMGM MYA MYS'],['Coast Link','SBC HAS MAQ'],['North Link','MYS HAS ASK RRB UBL'],['Malnad Link','SBC ASK RRB SMET']];
 const pages={home:'Home',book:'Book tickets',route:'Route finder',bookings:'My bookings',waiting:'Waiting list',login:'Login'};
-const soon={route:['Phase 5','Pick two stations, see the shortest path from the C graph program, and view it on an OpenStreetMap map. This preview cannot load map tiles, so the map will run in the local app.'],
-bookings:['Phase 4','PNR status, booking history and cancellation.'],waiting:['Phase 4','Queue positions and first-in, first-out promotion.'],login:['Phase 6','Registration, sign-in, user dashboard and admin panel.']};
+const soon={route:['Phase 5','Pick two stations, see the shortest path from the C graph program, and view it on an OpenStreetMap map. This preview cannot load map tiles, so the map will run in the local app.'],bookings:['Phase 4','PNR status, booking history and cancellation.'],waiting:['Phase 4','Queue positions and first-in, first-out promotion.'],login:['Phase 6','Registration, sign-in, user dashboard and admin panel.']};
 const today=new Date().toLocaleDateString('en-CA');
-let q={from:'MYS',to:'SBC',date:today}, res=null;
+let q={from:'MYS',to:'SBC',date:today},res=null;
 const $=id=>document.getElementById(id);
 const opts=v=>Object.entries(S).map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${n}</option>`).join('');
+
 function results(){
-  if(!res) return '';
-  if(typeof res==='string') return `<p role="alert">${res}</p>`;
+  if(!res)return '';
+  if(typeof res==='string')return `<p role="alert">${res}</p>`;
   return `<h2>${S[q.from]} to ${S[q.to]}</h2>`+res.map(([n,stops],i)=>`<div class="row"><strong>${n}</strong><span class="mute">Sample train</span><button class="go" data-book="${n}">Book</button><button data-stops="${i}">Show stops</button><div id="s${i}" hidden style="width:100%">${stops.split(' ').map(x=>S[x]).join(', ')}</div></div>`).join('');
 }
+
 let data=[],runs=[],done=null,form={name:'',phone:'',count:1,train:''};
-async function refresh(){const s=await api('/api/bookings');data=s.bookings.map(b=>({...b,train:T[b.train][0]}));runs=s.runs;}
+async function refresh(){
+  const s=await api('/api/bookings');
+  data=s.bookings.map(b=>({...b,train:T[b.train][0]}));
+  runs=s.runs;
+}
 const seats=(t,d)=>runs.find(r=>T[r.train][0]===t&&r.date===d)||{free:5,waiting:0};
 const fail=e=>$('view').insertAdjacentHTML('afterbegin',`<main><p role="alert">${String(e.message).replace(/</g,'&lt;')}</p></main>`);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';');
 const pos=b=>b.position;
+
 const card=(b,act)=>`<div class="row"><strong>${b.pnr}: ${b.status}${b.status==='WAITING'?' #'+pos(b):''}</strong><span>${esc(b.name)}, ${b.count} passenger(s), ${S[b.from]} to ${S[b.to]}, ${b.train}, ${b.date}</span>${act&&b.status!=='CANCELLED'?`<button data-cancel="${b.pnr}">Cancel ticket</button>`:''}</div>`;
-const matches=()=>T.filter(([,s])=>{s=s.split(' ');return s.includes(q.from)&&s.indexOf(q.to)>s.indexOf(q.from)});
+
+const matches=()=>T.filter(([,s])=>{s=s.split(' ');return s.includes(q.from)&&s.indexOf(q.to)>s.indexOf(q.from);});
+
 let mapped=false,filter='All',shown='';
+
 function extra(p){
-  $('routepage').hidden=$('demo').hidden=true;$('routepage').classList.remove('fs');$('demo').classList.remove('fs');
-  if(p==='route'){$('view').innerHTML='';showRoute();return true;}
+  $('routepage').hidden=$('demo').hidden=true;
+  $('routepage').classList.remove('fs');
+  $('demo').classList.remove('fs');
+
+  if(p==='route'){
+    $('view').innerHTML='';
+    showRoute();
+    return true;
+  }
+
   if(p==='book'){
-    const list=matches();if(!list.some(t=>t[0]===form.train))form.train=list[0]?.[0]||'';
+    const list=matches();
+    if(!list.some(t=>t[0]===form.train))form.train=list[0]?.[0]||'';
     const inp=(k,l,extra)=>`<label>${l}<input name="${k}" value="${esc(form[k])}" ${extra} required></label>`;
     const {free,waiting}=seats(form.train,q.date);
+
     $('view').innerHTML=`<main><h2>Book tickets</h2><form id="b" style="margin:0">${inp('name','Passenger name','maxlength="60"')}${inp('phone','Mobile number','type="tel" pattern="[0-9]{10}" title="10 digits"')}
     <label>From<select name="from">${opts(q.from)}</select></label><label>To<select name="to">${opts(q.to)}</select></label><label>Journey date<input type="date" name="date" min="${today}" value="${q.date}" required></label>
     <label>Train<select name="train" required>${list.map(([n])=>`<option${n===form.train?' selected':''}>${n}</option>`).join('')}</select></label>${inp('count','Passengers (1–4)','type="number" min="1" max="4"')}
     <button type="button" id="bk" class="go"${form.train?'':' disabled'}>Book ticket</button></form>
     <p>${form.train?`<b>${free}</b> of 5 seats available, ${waiting} booking(s) waiting.`:'No direct sample train for these stations.'}</p>
     <div aria-live="polite">${done?'<h3>Booking saved</h3>'+card(done):''}</div></main>`;
-    $('b').onchange=e=>{const k=e.target.name;if(['from','to','date'].includes(k))q[k]=e.target.value;else form[k]=e.target.value;done=null;if(['from','to','date','train'].includes(k))draw();};
+
+    $('b').onchange=e=>{
+      const k=e.target.name;
+      if(['from','to','date'].includes(k))q[k]=e.target.value;
+      else form[k]=e.target.value;
+      done=null;
+      if(['from','to','date','train'].includes(k))draw();
+    };
+
     $('b').onsubmit=e=>e.preventDefault();
-    $('bk').onclick=()=>{if(!$('b').reportValidity()||q.date<today||!form.name.trim())return;
-      api('/api/book',{train:T.findIndex(t=>t[0]===form.train),date:q.date,from:q.from,to:q.to,count:Number(form.count),phone:form.phone,name:form.name}).then(async r=>{await refresh();done=data.find(b=>b.pnr===r.pnr);draw();}).catch(fail);};
+
+    $('bk').onclick=()=>{
+      if(!$('b').reportValidity()||q.date<today||!form.name.trim())return;
+      api('/api/book',{train:T.findIndex(t=>t[0]===form.train),date:q.date,from:q.from,to:q.to,count:Number(form.count),phone:form.phone,name:form.name})
+      .then(async r=>{await refresh();done=data.find(b=>b.pnr===r.pnr);draw();})
+      .catch(fail);
+    };
     return true;
   }
-  if(p==='bookings'){$('view').innerHTML=`<main><h2>My bookings</h2>${data.length?data.map(b=>card(b,1)).join(''):'<p>No bookings yet. <a href="#book">Book a ticket</a>.</p>'}</main>`;return true;}
+
+  if(p==='bookings'){
+    $('view').innerHTML=`<main><h2>My bookings</h2>${data.length?data.map(b=>card(b,1)).join(''):'<p>No bookings yet. <a href="#book">Book a ticket</a>.</p>'}</main>`;
+    return true;
+  }
+
   if(p==='waiting'){
     const n=s=>data.filter(b=>b.status===s);
     const rows=data.filter(b=>filter==='All'||(filter==='Promoted'?b.promotedAt:b.status===filter.toUpperCase()));
     const no=t=>'S'+[101,102,201,301,401][T.findIndex(x=>x[0]===t)];
     const stat=(l,v)=>`<div>${l}<b>${v}</b></div>`;
+
     $('view').innerHTML=`<main><h2>Waiting list</h2><p class="mute">First in, first out for each train and date. A group that does not fit holds its place, and nobody passes it.</p>
     <div class="cards">${stat('Total bookings',data.length)}${stat('Confirmed tickets',n('CONFIRMED').length)}${stat('Waiting passengers',n('WAITING').reduce((s,b)=>s+b.count,0))}${stat('Free seats on booked runs',runs.reduce((s,r)=>s+r.free,0))}</div>
     <p><button data-seed="add">Load demonstration data</button> <button data-seed="remove">Remove demonstration data</button></p>
@@ -124,26 +209,68 @@ function extra(p){
     ${rows.map(b=>`<tr><td>${b.status==='WAITING'?'#'+pos(b):'–'}</td><td>${b.pnr}</td><td>${esc(b.name)}${b.demo?' (demo)':''}</td><td>${b.train} (${no(b.train)})</td><td>${S[b.from]}</td><td>${S[b.to]}</td><td>${b.date}</td><td>${b.count}</td><td>${b.status}${b.promotedAt?' (promoted)':''}</td><td><button data-view="${b.pnr}">View</button> ${b.status!=='CANCELLED'?`<button data-cancel="${b.pnr}">Cancel</button>`:''}</td></tr>`).join('')||'<tr><td colspan="10">No bookings match this filter.</td></tr>'}</table></div>
     ${data.filter(b=>b.pnr===shown).map(b=>'<h3>Booking details</h3>'+card(b)+`<p>Mobile ending ${esc(b.phone.slice(-4))}</p>`).join('')}
     <h3>Promotion history</h3>${data.filter(b=>b.promotedAt).map(b=>`<p>${b.pnr} moved from waiting to confirmed on ${new Date(b.promotedAt).toLocaleString('en-IN')}</p>`).join('')||'<p class="mute">No promotions yet.</p>'}</main>`;
-    return true;}
+    return true;
+  }
   return false;
 }
-const ST={"MYS":["Mysuru Jn",12.318946,76.646013,257,628],"MYA":["Mandya",12.529176,76.897256,281,607],"RMGM":["Ramanagara",12.720096,77.283451,318,588],"SBC":["KSR Bengaluru",12.977595,77.56808299999999,346,562],"HAS":["Hassan",13.003182,76.117359,205,560],"ASK":["Arsikere",13.314425,76.2520848,218,529],"RRB":["Birur",13.591101,75.974749,192,501],"SMET":["Shivamogga",13.943036999999999,75.583174,154,466],"UBL":["Hubballi",15.350302000000001,75.148104,111,325],"MAQ":["Mangaluru",12.862325,74.844068,82,574],"KGI":["Kengeri",12.918,77.4843,338,568],"DVG":["Davanagere",14.4678,75.9223,186,413],"CTA":["Chitradurga",14.2312,76.3864,231,437],"BDVT":["Bhadravati",13.8424,75.7028,165,476],"CMGR":["Chikkamagaluru",13.3039,75.7888,174,530],"UD":["Udupi",13.3363,74.7717,75,526],"KAWR":["Karwar",14.8214,74.1831,18,378],"DWR":["Dharwad",15.4404,75.0046,97,316],"BGM":["Belagavi",15.8492,74.5096,49,275],"BAY":["Ballari",15.1451,76.922,283,345]};
-const km=(a,b)=>{const r=Math.PI/180,[,y1,x1]=ST[a],[,y2,x2]=ST[b];return 12742*Math.asin(Math.sqrt(Math.sin((y2-y1)*r/2)**2+Math.cos(y1*r)*Math.cos(y2*r)*Math.sin((x2-x1)*r/2)**2))};
-const LINKS='MYS MYA,MYA RMGM,RMGM KGI,KGI SBC,MYS HAS,SBC HAS,HAS ASK,SBC ASK,ASK RRB,RRB BDVT,BDVT SMET,RRB CMGR,RRB DVG,DVG UBL,DVG CTA,CTA BAY,UBL BAY,UBL DWR,DWR BGM,HAS MAQ,MAQ UD,UD KAWR'.split(',').map(l=>{const [a,b]=l.split(' ');return [a,b,km(a,b)]});
+
+const ST={
+"MYS":["Mysuru Jn",12.318946,76.646013,257,628],
+"MYA":["Mandya",12.529176,76.897256,281,607],
+"RMGM":["Ramanagara",12.720096,77.283451,318,588],
+"SBC":["KSR Bengaluru",12.977595,77.56808299999999,346,562],
+"HAS":["Hassan",13.003182,76.117359,205,560],
+"ASK":["Arsikere",13.314425,76.2520848,218,529],
+"RRB":["Birur",13.591101,75.974749,192,501],
+"SMET":["Shivamogga",13.943036999999999,75.583174,154,466],
+"UBL":["Hubballi",15.350302000000001,75.148104,111,325],
+"MAQ":["Mangaluru",12.862325,74.844068,82,574],
+"KGI":["Kengeri",12.918,77.4843,338,568],
+"DVG":["Davanagere",14.4678,75.9223,186,413],
+"CTA":["Chitradurga",14.2312,76.3864,231,437],
+"BDVT":["Bhadravati",13.8424,75.7028,165,476],
+"CMGR":["Chikkamagaluru",13.3039,75.7888,174,530],
+"UD":["Udupi",13.3363,74.7717,75,526],
+"KAWR":["Karwar",14.8214,74.1831,18,378],
+"DWR":["Dharwad",15.4404,75.0046,97,316],
+"BGM":["Belagavi",15.8492,74.5096,49,275],
+"BAY":["Ballari",15.1451,76.922,283,345]
+};
+
+const km=(a,b)=>{
+  const r=Math.PI/180,[,y1,x1]=ST[a],[,y2,x2]=ST[b];
+  return 12742*Math.asin(Math.sqrt(Math.sin((y2-y1)*r/2)**2+Math.cos(y1*r)*Math.cos(y2*r)*Math.sin((x2-x1)*r/2)**2));
+};
+
+const LINKS='MYS MYA,MYA RMGM,RMGM KGI,KGI SBC,MYS HAS,SBC HAS,HAS ASK,SBC ASK,ASK RRB,RRB BDVT,BDVT SMET,RRB CMGR,RRB DVG,DVG UBL,DVG CTA,CTA BAY,UBL BAY,UBL DWR,DWR BGM,HAS MAQ,MAQ UD,UD KAWR'.split(',').map(l=>{
+  const [a,b]=l.split(' ');
+  return [a,b,km(a,b)];
+});
 
 const KA='M334 102L309 98L303 91L290 90L285 99L261 92L271 77L266 70L283 68L286 41L302 44L314 19L322 15L331 21L326 29L350 32L346 40L349 51L344 54L355 63L340 81L346 85L335 91L334 102ZM261 92L285 99L290 90L303 91L309 98L358 109L341 117L342 123L335 123L335 132L328 138L326 144L339 156L336 172L311 166L300 169L297 165L289 179L282 178L278 170L258 187L252 183L237 189L236 184L230 183L234 179L228 178L230 174L240 176L238 167L233 166L236 150L232 153L229 141L220 145L212 141L203 134L201 126L206 123L211 130L211 125L217 122L231 129L234 123L226 117L230 111L226 100L242 94L245 84L250 89L254 83L261 92ZM130 164L130 173L135 174L132 189L125 189L122 199L113 200L108 209L104 203L98 206L96 213L105 216L101 228L112 228L111 232L125 240L124 248L140 248L139 282L138 276L126 279L124 295L107 293L106 299L103 292L81 299L75 314L71 311L72 319L60 324L53 318L41 320L40 313L24 303L23 293L9 293L21 281L28 286L35 282L37 275L33 274L36 271L39 274L45 256L35 255L47 249L47 235L32 233L31 222L35 219L24 210L26 206L37 207L45 194L53 196L55 205L67 199L67 189L89 183L87 174L93 169L90 166L106 165L118 176L124 172L124 164L130 164ZM239 189L252 183L258 187L262 181L266 185L268 176L278 170L282 178L289 179L297 165L300 169L324 167L336 172L337 181L332 188L337 191L332 193L337 195L336 201L329 203L331 208L327 211L314 213L319 219L292 210L290 204L276 217L226 240L228 232L222 227L226 217L236 216L233 196L239 189ZM141 271L140 248L124 248L125 240L111 232L112 228L101 228L105 216L96 213L98 206L104 203L108 209L113 200L122 199L123 191L132 189L133 184L145 186L144 191L139 190L145 201L140 219L149 213L152 219L158 216L197 230L201 239L226 251L219 251L223 253L226 267L222 270L213 266L205 271L200 269L202 259L191 261L192 274L184 268L173 268L179 276L173 278L151 278L141 271ZM226 240L276 217L290 204L292 210L297 208L308 217L349 226L349 231L339 234L341 267L315 264L298 269L273 305L252 290L237 287L235 271L221 270L226 267L223 253L219 251L226 251L219 250L217 244L226 240ZM179 276L173 268L184 268L192 274L193 259L202 259L200 269L205 271L213 266L228 274L230 268L238 275L234 280L237 287L261 295L261 300L273 309L229 327L218 341L212 337L189 346L185 320L176 311L184 299L183 286L195 294L198 283L179 276ZM125 291L126 279L138 276L139 282L141 271L151 278L173 278L175 274L198 283L195 294L183 286L184 299L176 311L185 320L189 346L183 349L185 354L169 365L158 361L155 365L149 357L137 354L136 340L141 339L136 333L140 321L145 323L143 308L148 306L151 295L144 290L132 295L125 291ZM273 305L285 284L297 277L295 286L303 297L294 297L294 310L289 311L297 327L306 331L307 344L299 359L279 357L272 350L269 361L259 358L264 365L259 368L266 378L259 381L246 404L235 402L226 391L219 390L216 395L208 381L213 375L201 373L198 367L181 375L176 370L177 382L165 387L167 383L161 379L169 371L163 366L185 354L185 347L203 344L212 337L218 341L229 327L242 326L273 305ZM72 319L71 311L75 314L81 299L103 292L106 299L107 293L124 295L125 291L132 295L144 290L151 295L148 306L143 308L145 323L140 321L136 333L141 339L136 340L137 354L130 353L130 344L122 350L111 350L111 344L105 353L86 355L81 346L88 332L72 319ZM27 308L40 313L41 320L53 318L60 324L74 318L88 332L81 346L86 355L105 353L106 379L98 388L103 406L96 413L95 405L87 407L89 414L85 415L95 428L89 428L86 438L71 434L73 446L61 444L66 457L63 466L57 467L50 461L26 388L9 380L8 370L24 364L29 356L31 341L24 334L33 331L27 308ZM137 352L155 365L164 363L165 371L169 371L161 379L176 395L174 409L159 413L158 428L153 432L131 421L134 417L123 409L123 402L115 401L117 396L102 395L99 389L106 379L107 346L122 350L130 344L130 353L137 352ZM244 404L252 398L259 381L266 378L259 368L264 365L259 358L278 363L268 400L278 413L289 411L280 425L293 442L281 443L286 451L275 458L273 468L264 470L269 480L262 483L260 491L254 487L238 501L227 502L197 470L201 462L196 449L200 438L207 434L207 417L231 418L239 415L244 404ZM171 387L172 381L177 382L176 370L181 375L198 367L201 373L213 375L208 381L216 395L219 390L226 391L246 406L231 418L207 417L207 434L200 438L196 449L200 466L189 478L182 479L176 449L156 454L136 448L158 428L159 413L174 409L176 395L169 391L171 387ZM65 461L61 444L73 446L71 434L86 438L89 428L95 428L85 416L89 414L87 407L95 405L96 413L103 406L99 403L102 395L117 396L115 401L123 402L123 409L134 417L131 421L149 431L148 440L141 439L144 442L136 448L156 454L176 449L182 479L162 484L159 490L156 484L149 487L144 483L134 489L137 497L124 504L119 500L119 507L108 514L88 474L69 469L65 461ZM57 467L65 461L69 469L88 474L90 483L97 486L103 508L112 515L105 526L117 542L112 547L90 545L75 553L57 467ZM197 470L204 474L208 487L222 495L221 500L228 502L228 509L217 509L198 523L198 535L176 534L169 539L169 557L159 557L151 569L147 553L134 542L126 548L117 545L105 526L111 521L110 513L119 507L119 500L130 502L137 497L134 489L144 483L149 487L156 484L159 490L162 484L189 478L197 470ZM335 492L342 491L342 485L352 487L357 481L361 486L361 480L372 473L371 466L381 469L387 464L383 477L393 470L399 474L400 488L394 492L408 497L408 513L400 521L401 531L387 530L381 536L369 536L368 525L356 525L349 516L328 510L326 497L335 492ZM151 568L159 557L169 557L169 539L176 534L198 535L198 523L229 505L235 507L228 524L230 540L244 553L253 553L255 560L250 575L244 576L242 583L234 574L226 579L226 599L215 596L205 609L198 602L190 604L191 580L181 578L182 593L158 591L157 574L151 568ZM382 535L387 530L401 531L400 521L408 513L409 501L427 501L425 527L445 532L444 543L428 565L433 573L423 566L418 574L412 574L410 584L394 575L389 579L383 574L380 577L382 571L375 573L372 568L382 553L378 550L384 547L382 535ZM328 509L344 518L349 516L356 525L368 525L373 538L385 536L384 547L378 550L382 553L372 568L375 573L365 566L361 541L345 537L338 538L323 563L321 549L312 546L309 534L324 527L328 509ZM75 553L90 545L112 547L117 542L126 548L134 542L147 553L152 573L157 574L162 605L145 614L139 607L130 614L123 605L129 601L124 598L118 603L112 592L102 593L102 588L95 586L97 581L84 584L75 553ZM323 563L338 538L361 541L365 566L372 567L368 585L363 593L349 593L347 581L340 587L333 572L323 572L323 563ZM162 590L182 593L181 578L191 580L188 599L196 603L185 620L211 648L212 657L205 662L194 667L181 665L175 652L161 650L144 631L137 631L132 614L139 607L145 614L162 605L162 590ZM234 684L234 679L248 674L250 661L285 659L277 654L277 642L286 650L290 642L295 647L307 629L333 631L337 639L362 642L366 649L357 665L339 666L332 684L315 679L302 683L302 688L292 679L282 680L276 701L250 699L244 689L234 693L234 684ZM228 502L238 501L254 487L260 491L262 483L269 480L264 470L273 468L275 458L286 451L284 457L296 469L289 477L291 485L308 484L303 474L309 467L309 473L314 470L316 475L336 479L335 492L326 498L329 507L324 527L313 529L311 542L298 548L298 556L307 567L301 571L306 581L298 585L284 580L273 559L259 554L253 559L253 553L244 553L230 540L228 524L235 507L228 502ZM291 440L292 436L302 437L307 426L319 426L318 432L326 432L329 440L329 427L334 428L341 441L329 443L323 457L333 462L333 469L326 470L322 457L306 460L294 454L291 440ZM311 542L321 549L323 572L333 572L340 587L347 581L346 590L351 589L347 605L348 612L353 611L351 623L337 636L325 632L314 610L303 612L299 585L306 581L301 571L307 567L298 556L298 548L311 542ZM227 594L226 579L234 574L242 583L259 554L269 557L280 567L284 580L299 585L303 612L314 610L323 629L307 629L301 638L291 636L289 625L283 628L283 616L267 630L260 621L249 625L249 617L238 612L227 594ZM196 603L205 609L215 596L226 599L227 594L238 612L249 617L249 625L260 621L267 630L283 616L283 628L289 625L291 636L304 637L295 647L290 642L286 650L277 642L277 654L285 659L250 661L248 674L228 686L212 673L205 674L211 648L185 620L196 603ZM201 126L203 134L218 145L229 141L232 153L236 150L233 166L239 170L240 176L230 174L228 178L234 179L230 183L239 189L233 196L236 216L224 220L223 232L228 236L221 245L201 239L197 230L158 216L152 219L149 213L140 219L145 201L139 190L144 191L145 186L134 184L135 174L130 173L135 162L145 165L153 159L162 163L158 143L161 134L153 122L158 112L174 123L183 118L187 128L201 126Z';
+
 let offline=false,d={from:'MYS',to:'SBC',box:[0,0,460,720],info:''};
+
 function showRoute(){
   const ready=window.MAPTILER_KEY&&window.L;
-  $('routepage').hidden=!ready;$('demo').hidden=!!ready;
-  if(ready){if(!mapped){mapped=true;initMap();}return;}
+  $('routepage').hidden=!ready;
+  $('demo').hidden=!!ready;
+  if(ready){
+    if(!mapped){mapped=true;initMap();}
+    return;
+  }
   if(offline){drawDemo();return;}
   $('demo').innerHTML=`<main><h2>Satellite map not available here</h2><p>Claude’s preview blocks outside map tiles. To see satellite imagery, run the site on your computer with a MapTiler key: <code>python serve.py</code>.</p><p><button data-offline="1">Open the offline station diagram (not a geographic map)</button></p></main>`;
 }
-document.addEventListener('click',e=>{if(e.target.dataset?.offline){offline=true;showRoute();}});
+
+document.addEventListener('click',e=>{
+  if(e.target.dataset?.offline){offline=true;showRoute();}
+});
+
 function drawDemo(){
   const P=d.path||[],xy=c=>ST[c].slice(3),s=d.box[2]/460;
   const sel=(k,l)=>`<label>${l}<select id="d${k}">${Object.entries(ST).map(([c,v])=>`<option value="${c}"${d[k]===c?' selected':''}>${v[0]}</option>`).join('')}</select></label>`;
+
   $('demo').innerHTML=`<main><h2>Route finder: demonstration map</h2><p><b>This is an offline illustration, not a live geographic map.</b> Dashed links show sample station connectivity, not railway track.</p>
   <div class="two"><div>${sel('from','From')}${sel('to','To')}<label>Find a station<select id="dq"><option value="">Choose</option>${Object.entries(ST).map(([c,v])=>`<option value="${c}">${v[0]}</option>`).join('')}</select></label><p><button data-demo="full">Full screen on/off</button> <button class="go" data-demo="find">Find route</button> <button data-demo="in">Zoom in</button> <button data-demo="out">Zoom out</button> <button data-demo="reset">Reset map</button></p><div aria-live="polite">${d.info}</div></div>
   <svg id="ka" viewBox="${d.box.join(' ')}" style="width:100%;max-height:75vh;background:var(--soft);touch-action:none;cursor:grab" aria-label="Karnataka with sample stations"><path d="${KA}" fill="var(--bg)" stroke="var(--line)" vector-effect="non-scaling-stroke"/>
@@ -151,126 +278,359 @@ function drawDemo(){
   ${P.length>1?`<path d="M${P.map(xy).join('L')}" fill="none" stroke="#e8710a" stroke-width="${4*s}"/>`:''}
   ${Object.keys(ST).map(c=>`<circle data-st="${c}" tabindex="0" cx="${xy(c)[0]}" cy="${xy(c)[1]}" r="${6*s}" fill="${c===P[0]?'#15803d':c===P.at(-1)?'#b91c1c':P.includes(c)?'#e8710a':'#1d6fd8'}" stroke="#fff"><title>${ST[c][0]}</title></circle><text x="${xy(c)[0]+8*s}" y="${xy(c)[1]-4*s}" font-size="${11*s}" fill="var(--ink)">${ST[c][0]}</text>`).join('')}</svg></div>
   <p class="mute">District boundaries: udit-001/india-maps-data. Station coordinates: DataMeet railways. Both are community datasets.</p></main>`;
+
   for(const k of ['from','to'])$('d'+k).onchange=e=>{d[k]=e.target.value;d.path=null;d.info='';drawDemo();};
-  $('dq').onchange=e=>{const c=e.target.value;if(c){d.box=[ST[c][3]-58,ST[c][4]-90,115,180];d.info=`<p><b>${ST[c][0]}</b></p>`;drawDemo();}};
-  const v=$('ka');let last;
-  v.onpointerdown=e=>last=[e.clientX,e.clientY];v.onpointerup=v.onpointerleave=()=>last=null;
-  v.onpointermove=e=>{if(!last)return;const f=d.box[2]/v.clientWidth;d.box[0]-=(e.clientX-last[0])*f;d.box[1]-=(e.clientY-last[1])*f;last=[e.clientX,e.clientY];v.setAttribute('viewBox',d.box.join(' '));};
+
+  $('dq').onchange=e=>{
+    const c=e.target.value;
+    if(c){d.box=[ST[c][3]-58,ST[c][4]-90,115,180];d.info=`<p><b>${ST[c][0]}</b></p>`;drawDemo();}
+  };
+
+  const v=$('ka');
+  let last;
+  v.onpointerdown=e=>last=[e.clientX,e.clientY];
+  v.onpointerup=v.onpointerleave=()=>last=null;
+  v.onpointermove=e=>{
+    if(!last)return;
+    const f=d.box[2]/v.clientWidth;
+    d.box[0]-=(e.clientX-last[0])*f;
+    d.box[1]-=(e.clientY-last[1])*f;
+    last=[e.clientX,e.clientY];
+    v.setAttribute('viewBox',d.box.join(' '));
+  };
 }
+
 document.addEventListener('click',async e=>{
   const a=e.target.dataset?.demo,c=e.target.dataset?.st;
   if(c){d.info=`<p><b>${ST[c][0]}</b> (${c}): ${ST[c][1].toFixed(4)}° N, ${ST[c][2].toFixed(4)}° E</p>`;drawDemo();}
   if(!a)return;
-  if(a==='find'){let r=null,order=[];
-    if(d.from!==d.to)try{const K=Object.keys(ST),i=c=>K.indexOf(c);
+
+  if(a==='find'){
+    let r=null,order=[];
+    if(d.from!==d.to)try{
+      const K=Object.keys(ST),i=c=>K.indexOf(c);
       await api('/api/graph',{graph:1,nodes:K.length,edges:LINKS.map(([x,y,w])=>[i(x),i(y),w])});
-      const R=await api('/api/route',{graph:1,from:i(d.from),to:i(d.to)});r={km:R.distance,path:R.path.map(n=>K[n])};
-      order=(await api('/api/bfs',{graph:1,from:i(d.from)})).order.map(n=>K[n]);}catch{}
+      const R=await api('/api/route',{graph:1,from:i(d.from),to:i(d.to)});
+      r={km:R.distance,path:R.path.map(n=>K[n])};
+      order=(await api('/api/bfs',{graph:1,from:i(d.from)})).order.map(n=>K[n]);
+    }catch{}
     d.path=r?r.path:null;
     d.info=r?`<p><b>${Math.round(r.km)} km in straight-line segments</b> (not rail distance)</p><p>${r.path.map(x=>ST[x][0]).join(', then ')}</p><p class="mute">${r.path.length-2} intermediate stations. BFS visit order: ${order.map(x=>ST[x][0]).join(', ')}</p>`:'<p>Choose two different stations.</p>';
-    if(r){const X=r.path.map(c=>ST[c][3]),Y=r.path.map(c=>ST[c][4]),w=Math.max(Math.max(...X)-Math.min(...X),(Math.max(...Y)-Math.min(...Y))*460/720,60)*1.35,h=w*720/460;d.box=[(Math.min(...X)+Math.max(...X)-w)/2,(Math.min(...Y)+Math.max(...Y)-h)/2,w,h];}}
-  else if(a==='reset'){d.box=[0,0,460,720];d.path=null;d.info='';}
-  else if(a==='full'){$('demo').classList.toggle('fs');}
-  else{const f=a==='in'?.7:1/.7,[x,y,w,h]=d.box;d.box=[x+w*(1-f)/2,y+h*(1-f)/2,w*f,h*f];}
+    if(r){
+      const X=r.path.map(c=>ST[c][3]),Y=r.path.map(c=>ST[c][4]);
+      const w=Math.max(Math.max(...X)-Math.min(...X),(Math.max(...Y)-Math.min(...Y))*460/720,60)*1.35,h=w*720/460;
+      d.box=[(Math.min(...X)+Math.max(...X)-w)/2,(Math.min(...Y)+Math.max(...Y)-h)/2,w,h];
+    }
+  }else if(a==='reset'){
+    d.box=[0,0,460,720];d.path=null;d.info='';
+  }else if(a==='full'){
+    $('demo').classList.toggle('fs');
+  }else{
+    const f=a==='in'?.7:1/.7,[x,y,w,h]=d.box;
+    d.box=[x+w*(1-f)/2,y+h*(1-f)/2,w*f,h*f];
+  }
   drawDemo();
 });
-function initMap(){
-const PICK=Object.entries(ST).map(([code,v])=>({code,name:v[0],at:[v[1],v[2]]}));
-$('stl').replaceChildren(...PICK.map(s=>new Option(s.name)));
-const map=L.map('map').setView([14.2,76.1],7);
-const tile=(style,ext)=>L.tileLayer(`https://api.maptiler.com/maps/${style}/256/{z}/{x}/{y}.${ext}?key=${encodeURIComponent(window.MAPTILER_KEY)}`,{maxZoom:20,referrerPolicy:'strict-origin-when-cross-origin',attribution:'<a href="https://www.maptiler.com/copyright/">© MapTiler</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>'})
-  .on('tileerror',()=>$('tilemsg').hidden=false).on('tileload',()=>$('tilemsg').hidden=true);
-const sat=tile('hybrid-v4','jpg').addTo(map);
-const rail=L.tileLayer('https://tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png',{maxZoom:19,attribution:'Railway layer © OpenRailwayMap, CC BY-SA'});
-L.control.layers({'Satellite view':sat,'Street view':tile('streets-v4','png'),'Terrain view':tile('outdoor-v4','png')},{'Railway overlay':rail},{collapsed:false,position:'topright'}).addTo(map);
-const logo=L.control({position:'bottomleft'});
-logo.onAdd=()=>{const a=document.createElement('a');a.href='https://www.maptiler.com';a.innerHTML='<img src="https://api.maptiler.com/resources/logo.svg" alt="MapTiler" width="90">';return a;};logo.addTo(map);
-L.control.scale({imperial:false}).addTo(map);
-const layer=L.layerGroup().addTo(map);
-const ENDS=[[12.3164,76.6450],[12.9780,77.5695]]; // approximate, only used to locate the OSM stations
-const pos=new Map(),ix=new Map();let nodeIds=[];
-let stations=[], line, main;
-const dist=(a,b)=>map.distance(a,b);
-const nearest=(p,ids)=>{let best,d=Infinity;for(const id of ids){const x=dist(p,pos.get(id));if(x<d){d=x;best=id;}}return best;};
-const text=s=>{const e=document.createElement('span');e.textContent=s;return e;};
 
-async function route(a,b){
-  const res=await api('/api/route',{graph:0,from:ix.get(nearest(a.at,main)),to:ix.get(nearest(b.at,main))});
-  const ids=res.path.map(i=>nodeIds[i]);
-  const pts=ids.map(i=>pos.get(i));const at=res.cumulative;
-  const stops=[];
-  for(const s of stations){let d=300,k;pts.forEach((p,i)=>{const x=dist(s.at,p);if(x<d){d=x;k=at[i];}});if(k!==undefined)stops.push({...s,km:k/1000});}
-  return {pts,km:res.distance/1000,stops:stops.sort((x,y)=>x.km-y.km)};
-}
-function show(r){
-  layer.clearLayers();
-  L.polyline(r.pts,{color:'#fff',weight:10}).addTo(layer);
-  line=L.polyline(r.pts,{color:'#e8710a',weight:5}).addTo(layer);
-  const list=document.createElement('ol');
-  r.stops.forEach((s,i)=>{
-    const color=i===0?'#15803d':i===r.stops.length-1?'#b91c1c':'#1d6fd8';
-    const label=`${s.name}, ${s.km.toFixed(1)} km`;
-    const m=L.circleMarker(s.at,{radius:i&&i<r.stops.length-1?6:10,color:'#fff',weight:2,fillColor:color,fillOpacity:1}).bindPopup(text(label)).bindTooltip(text(s.name),{permanent:!i||i===r.stops.length-1}).addTo(layer);
-    const li=document.createElement('li');li.textContent=label;li.tabIndex=0;
-    li.onclick=()=>{map.flyTo(s.at,14);m.openPopup();};
-    li.onkeydown=e=>{if(e.key==='Enter')li.onclick();};
-    list.append(li);
+function initMap(){
+  const PICK=Object.entries(ST).map(([code,v])=>({code,name:v[0],at:[v[1],v[2]]}));
+  $('stl').replaceChildren(...PICK.map(s=>new Option(s.name)));
+
+  const map=L.map('map').setView([14.2,76.1],7);
+
+  const tile=(style,ext)=>L.tileLayer(`https://api.maptiler.com/maps/${style}/256/{z}/{x}/{y}.${ext}?key=${encodeURIComponent(window.MAPTILER_KEY)}`,{
+    maxZoom:20,
+    referrerPolicy:'strict-origin-when-cross-origin',
+    attribution:'<a href="https://www.maptiler.com/copyright/">© MapTiler</a> <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a>'
+  }).on('tileerror',()=>$('tilemsg').hidden=false).on('tileload',()=>$('tilemsg').hidden=true);
+
+  const sat=tile('hybrid-v4','jpg').addTo(map);
+  const rail=L.tileLayer('https://tiles.openrailwaymap.org/standard/{z}/{x}/{y}.png',{
+    maxZoom:19,
+    attribution:'Railway layer © OpenRailwayMap, CC BY-SA'
   });
-  $('info').innerHTML=`<div id="km">${r.km.toFixed(1)} km</div>${Math.max(r.stops.length-2,0)} intermediate stations, ${r.stops.length} in total`;
-  $('info').append(list);
-  map.fitBounds(line.getBounds(),{padding:[60,60]});
-}
-async function find(){
-  const a=PICK[$('from').value],b=PICK[$('to').value];
-  if(a===b){$('status').textContent='Choose two different stations.';return;}
-  const near=s=>dist(s.at,pos.get(nearest(s.at,main)))<3000;
-  let r,why='No connected track found between these stations.';
-  try{r=near(a)&&near(b)&&await route(a,b);}catch(e){why=e.message;}
-  if(r)r.stops=[{...a,km:0},...r.stops.filter(s=>dist(s.at,a.at)>1000&&dist(s.at,b.at)>1000),{...b,km:r.km}];
-  else{layer.clearLayers();$('info').textContent='';}
-  $('status').textContent=r?'':why;
-  if(r)show(r);
-}
-L.layerGroup(PICK.map(s=>L.circleMarker(s.at,{radius:5,color:'#fff',weight:2,fillColor:'#1d6fd8',fillOpacity:1}).bindTooltip(s.name).bindPopup(text(`${s.name} (${s.code})`)))).addTo(map);
-for(const id of ['from','to'])$(id).replaceChildren(...PICK.map((s,i)=>new Option(s.name,i)));
-$('from').value=0;$('to').value=PICK.findIndex(s=>s.code==='SBC');
-async function load(){
-  $('retry').hidden=true;$('status').textContent='Loading track and station data from OpenStreetMap…';
-  try{
-    const box='(11.9,73.9,18.1,77.9)';
-    const q=`[out:json][timeout:180];(way["railway"="rail"][!"service"]${box};node["railway"~"^(station|halt)$"]["station"!="subway"]${box};);out body;>;out skel qt;`;
-    const res=await fetch('https://overpass-api.de/api/interpreter',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});
-    if(!res.ok)throw Error('server replied '+res.status);
-    const {elements}=await res.json();
-    pos.clear();ix.clear();nodeIds=[];stations=[];
-    for(const e of elements)if(e.type==='node'){
-      pos.set(e.id,[e.lat,e.lon]);
-      const t=e.tags;
-      if(t&&t.railway&&/^(station|halt)$/.test(t.railway)&&(t['name:en']||t.name))stations.push({name:t['name:en']||t.name,at:[e.lat,e.lon]});
+
+  L.control.layers({'Satellite view':sat,'Street view':tile('streets-v4','png'),'Terrain view':tile('outdoor-v4','png')},{'Railway overlay':rail},{collapsed:false,position:'topright'}).addTo(map);
+
+  const logo=L.control({position:'bottomleft'});
+  logo.onAdd=()=>{
+    const a=document.createElement('a');
+    a.href='https://www.maptiler.com';
+    a.innerHTML='<img src="https://api.maptiler.com/resources/logo.svg" alt="MapTiler" width="90">';
+    return a;
+  };
+  logo.addTo(map);
+  L.control.scale({imperial:false}).addTo(map);
+
+  const layer=L.layerGroup().addTo(map);
+  const ENDS=[[12.3164,76.6450],[12.9780,77.5695]];
+  const pos=new Map(),ix=new Map();
+  let nodeIds=[];
+  let stations=[],line,main;
+
+  const dist=(a,b)=>map.distance(a,b);
+  const nearest=(p,ids)=>{
+    let best,d=Infinity;
+    for(const id of ids){
+      const x=dist(p,pos.get(id));
+      if(x<d){d=x;best=id;}
     }
-    const edges=[],at=id=>{if(!ix.has(id))ix.set(id,nodeIds.push(id)-1);return ix.get(id);};
-    for(const w of elements)if(w.type==='way')for(let i=1;i<w.nodes.length;i++){const [a,b]=[w.nodes[i-1],w.nodes[i]];edges.push([at(a),at(b),dist(pos.get(a),pos.get(b))]);}
-    main=(await api('/api/graph',{graph:0,nodes:nodeIds.length,edges})).largest.map(i=>nodeIds[i]);
-    for(const id of ['from','to','find','swap','reset'])$(id).disabled=false;
-    $('status').textContent='';find();
-  }catch(e){
-    $('status').textContent=`Could not load railway track data (${e.message}). Stations are shown without a route.`;
-    layer.clearLayers();$('retry').hidden=false;$('reset').disabled=false;
+    return best;
+  };
+  const text=s=>{
+    const e=document.createElement('span');
+    e.textContent=s;
+    return e;
+  };
+
+  async function route(a,b){
+    const res=await api('/api/route',{graph:0,from:ix.get(nearest(a.at,main)),to:ix.get(nearest(b.at,main))});
+    const ids=res.path.map(i=>nodeIds[i]);
+    const pts=ids.map(i=>pos.get(i));
+    const at=res.cumulative;
+    const stops=[];
+
+    for(const s of stations){
+      let d=300,k;
+      pts.forEach((p,i)=>{
+        const x=dist(s.at,p);
+        if(x<d){d=x;k=at[i];}
+      });
+      if(k!==undefined)stops.push({...s,km:k/1000});
+    }
+    return {pts,km:res.distance/1000,stops:stops.sort((x,y)=>x.km-y.km)};
   }
+
+  function show(r){
+    layer.clearLayers();
+    L.polyline(r.pts,{color:'#fff',weight:10}).addTo(layer);
+    line=L.polyline(r.pts,{color:'#e8710a',weight:5}).addTo(layer);
+    const list=document.createElement('ol');
+
+    r.stops.forEach((s,i)=>{
+      const color=i===0?'#15803d':i===r.stops.length-1?'#b91c1c':'#1d6fd8';
+      const label=`${s.name}, ${s.km.toFixed(1)} km`;
+      const m=L.circleMarker(s.at,{radius:i&&i<r.stops.length-1?6:10,color:'#fff',weight:2,fillColor:color,fillOpacity:1}).bindPopup(text(label)).bindTooltip(text(s.name),{permanent:!i||i===r.stops.length-1}).addTo(layer);
+      const li=document.createElement('li');
+      li.textContent=label;
+      li.tabIndex=0;
+      li.onclick=()=>{map.flyTo(s.at,14);m.openPopup();};
+      li.onkeydown=e=>{if(e.key==='Enter')li.onclick();};
+      list.append(li);
+    });
+
+    $('info').innerHTML=`<div id="km">${r.km.toFixed(1)} km</div>${Math.max(r.stops.length-2,0)} intermediate stations, ${r.stops.length} in total`;
+    $('info').append(list);
+    map.fitBounds(line.getBounds(),{padding:[60,60]});
+  }
+
+  async function find(){
+    if(!main||!main.length){
+      $('status').textContent='Railway track data is not available yet. Please try again.';
+      return;
+    }
+
+    const a=PICK[$('from').value],b=PICK[$('to').value];
+    if(a===b){
+      $('status').textContent='Choose two different stations.';
+      return;
+    }
+
+    const near=s=>dist(s.at,pos.get(nearest(s.at,main)))<3000;
+    let r,why='No connected track found between these stations.';
+
+    try{
+      r=near(a)&&near(b)&&await route(a,b);
+    }catch(e){
+      why=e.message;
+    }
+
+    if(r)r.stops=[{...a,km:0},...r.stops.filter(s=>dist(s.at,a.at)>1000&&dist(s.at,b.at)>1000),{...b,km:r.km}];
+    else{
+      layer.clearLayers();
+      $('info').textContent='';
+    }
+
+    $('status').textContent=r?'':why;
+    if(r)show(r);
+  }
+
+  L.layerGroup(PICK.map(s=>L.circleMarker(s.at,{radius:5,color:'#fff',weight:2,fillColor:'#1d6fd8',fillOpacity:1}).bindTooltip(s.name).bindPopup(text(`${s.name} (${s.code})`)))).addTo(map);
+
+  for(const id of ['from','to']){
+    $(id).replaceChildren(...PICK.map((s,i)=>new Option(s.name,i)));
+    $(id).disabled=false;
+  }
+
+  $('from').value=0;
+  $('to').value=PICK.findIndex(s=>s.code==='SBC');
+
+  // UPDATED LOAD FUNCTION
+  async function load(){
+    $('retry').hidden=true;
+    $('status').textContent='Loading railway track data from OpenStreetMap…';
+
+    // Keep station dropdowns available even if the map data fails.
+    $('from').disabled=false;
+    $('to').disabled=false;
+    $('swap').disabled=false;
+    $('reset').disabled=false;
+
+    // Route search is enabled only after the graph loads successfully.
+    $('find').disabled=true;
+    $('info').textContent='';
+
+    try{
+      const box='(11.9,73.9,18.1,77.9)';
+      const q=`[out:json][timeout:180];(way["railway"="rail"][!"service"]${box};node["railway"~"^(station|halt)$"]["station"!="subway"]${box};);out body;>;out skel qt;`;
+
+      const res=await fetch('https://overpass-api.de/api/interpreter',{
+        method:'POST',
+        headers:{'Content-Type':'application/x-www-form-urlencoded'},
+        body:'data='+encodeURIComponent(q)
+      });
+
+      if(!res.ok)throw Error('OpenStreetMap server replied '+res.status);
+
+      const data=await res.json();
+      const elements=data.elements||[];
+
+      if(!elements.length)throw Error('No railway data was returned by OpenStreetMap.');
+
+      pos.clear();
+      ix.clear();
+      nodeIds=[];
+      stations=[];
+
+      // Read available OSM nodes and stations.
+      for(const e of elements){
+        if(e.type!=='node')continue;
+
+        pos.set(e.id,[e.lat,e.lon]);
+
+        const t=e.tags;
+        if(t&&t.railway&&/^(station|halt)$/.test(t.railway)&&(t['name:en']||t.name)){
+          stations.push({
+            name:t['name:en']||t.name,
+            at:[e.lat,e.lon]
+          });
+        }
+      }
+
+      // Build the railway graph.
+      const edges=[];
+      const at=id=>{
+        if(!ix.has(id)){
+          ix.set(id,nodeIds.push(id)-1);
+        }
+        return ix.get(id);
+      };
+
+      for(const w of elements){
+        if(w.type!=='way'||!Array.isArray(w.nodes))continue;
+
+        for(let i=1;i<w.nodes.length;i++){
+          const a=w.nodes[i-1];
+          const b=w.nodes[i];
+
+          // Skip incomplete railway ways safely.
+          if(!pos.has(a)||!pos.has(b))continue;
+
+          edges.push([
+            at(a),
+            at(b),
+            dist(pos.get(a),pos.get(b))
+          ]);
+        }
+      }
+
+      if(!nodeIds.length||!edges.length){
+        throw Error('No usable railway connections were found.');
+      }
+
+      const graph=await api('/api/graph',{
+        graph:0,
+        nodes:nodeIds.length,
+        edges
+      });
+
+      main=(graph.largest||[]).map(i=>nodeIds[i]);
+
+      if(!main.length){
+        throw Error('The railway network could not be connected.');
+      }
+
+      $('find').disabled=false;
+      $('status').textContent='Railway data loaded successfully.';
+
+      await find();
+
+    }catch(e){
+      console.error('SmartRail railway data error:',e);
+
+      // Keep station selection working.
+      $('from').disabled=false;
+      $('to').disabled=false;
+      $('swap').disabled=false;
+      $('reset').disabled=false;
+
+      // Do not allow a route request without a valid railway graph.
+      $('find').disabled=true;
+
+      $('status').textContent='Station selection is available, but railway track data could not load: '+e.message;
+
+      $('retry').hidden=false;
+      layer.clearLayers();
+      $('info').textContent='';
+    }
+  }
+
+  $('find').onclick=find;
+  $('retry').onclick=load;
+
+  $('swap').onclick=()=>{
+    const a=$('from').value;
+    $('from').value=$('to').value;
+    $('to').value=a;
+    if(main&&main.length)find();
+  };
+
+  $('reset').onclick=()=>{
+    layer.clearLayers();
+    $('info').textContent='';
+    $('status').textContent='';
+    map.closePopup();
+    map.setView([14.2,76.1],7);
+  };
+
+  $('q').onchange=()=>{
+    const s=PICK.find(s=>s.name===$('q').value);
+    if(s){
+      map.flyTo(s.at,13);
+      L.popup().setLatLng(s.at).setContent(text(s.name)).openOn(map);
+    }
+  };
+
+  $('full').onclick=()=>{
+    $('routepage').classList.toggle('fs');
+    setTimeout(()=>map.invalidateSize(),50);
+  };
+
+  load();
 }
-$('find').onclick=find;
-$('retry').onclick=load;
-$('swap').onclick=()=>{[$('from').value,$('to').value]=[$('to').value,$('from').value];find();};
-$('reset').onclick=()=>{layer.clearLayers();$('info').textContent='';$('status').textContent='';map.closePopup();map.setView([14.2,76.1],7);};
-$('q').onchange=()=>{const s=PICK.find(s=>s.name===$('q').value);if(s){map.flyTo(s.at,13);L.popup().setLatLng(s.at).setContent(text(s.name)).openOn(map);}};
-$('full').onclick=()=>{$('routepage').classList.toggle('fs');setTimeout(()=>map.invalidateSize(),50);};
-load();
-}
+
 function draw(){
-  const h=location.hash.slice(1), p=pages[h]?h:'home';
+  const h=location.hash.slice(1),p=pages[h]?h:'home';
+
   $('nav').innerHTML='<b>SmartRail</b>'+Object.entries(pages).map(([k,n])=>`<a href="#${k}"${k===p?' aria-current="page"':''}>${n}</a>`).join('');
-  if(extra(p)) return;
-  if(soon[p]){ $('view').innerHTML=`<main><h2>${pages[p]}</h2><p class="mute">Coming in ${soon[p][0]}.</p><p>${soon[p][1]}</p></main>`; return; }
+
+  if(extra(p))return;
+
+  if(soon[p]){
+    $('view').innerHTML=`<main><h2>${pages[p]}</h2><p class="mute">Coming in ${soon[p][0]}.</p><p>${soon[p][1]}</p></main>`;
+    return;
+  }
+
   $('view').innerHTML=`<header class="hero"><h1>Your Journey, Smarter and Simpler.</h1><div>Find trains and the best way across Karnataka by rail.</div></header>
   <main><form id="f"><label>From<select name="from">${opts(q.from)}</select></label><label>To<select name="to">${opts(q.to)}</select></label>
   <label>Journey date<input type="date" name="date" min="${today}" value="${q.date}" required></label><button type="button" id="swap">Swap stations</button><button type="button" class="go" id="srch">Search trains</button></form>
@@ -278,28 +638,67 @@ function draw(){
   <div class="two"><section><h2>Popular routes</h2>${[['MYS','SBC'],['SBC','MAQ'],['MYS','UBL'],['SBC','SMET']].map(([a,b])=>`<div class="row"><strong>${S[a]} to ${S[b]}</strong><button data-route="${a} ${b}">Search</button></div>`).join('')}</section>
   <section><h2>How it works</h2><p><b>Graph.</b> Stations are points and rail links connect them. Dijkstra’s algorithm will find the shortest path.</p><p><b>Queue.</b> When a train is full, passengers wait in order. The first to join is the first considered for a free seat.</p></section></div>
   <p class="mute">College project preview with made-up trains. No real schedules or reservations.</p></main>`;
-  $('f').onchange=e=>{q[e.target.name]=e.target.value;res=null;};
+
+  $('f').onchange=e=>{
+    q[e.target.name]=e.target.value;
+    res=null;
+  };
   $('f').onsubmit=e=>e.preventDefault();
   $('srch').onclick=()=>{if($('f').reportValidity())search();};
-  $('swap').onclick=()=>{[q.from,q.to]=[q.to,q.from];res=null;draw();};
+  $('swap').onclick=()=>{
+    [q.from,q.to]=[q.to,q.from];
+    res=null;
+    draw();
+  };
 }
+
 function search(){
-  const hit=T.filter(([,s])=>{s=s.split(' ');return s.includes(q.from)&&s.indexOf(q.to)>s.indexOf(q.from);});
+  const hit=T.filter(([,s])=>{
+    s=s.split(' ');
+    return s.includes(q.from)&&s.indexOf(q.to)>s.indexOf(q.from);
+  });
+
   res=q.from===q.to?'Choose two different stations.':q.date<today?'Choose today or a later date.':hit.length?hit:'No direct sample train. Try another pair of stations.';
   draw();
 }
+
 document.addEventListener('click',e=>{
   const d=e.target.dataset;
+
   if(d.f){filter=d.f;draw();}
   if(d.view){shown=d.view;draw();}
-  if(d.check){const b=data.find(x=>x.pnr===$('pn').value.trim().toUpperCase());$('pr').textContent=!b?'No booking with that PNR.':b.status==='WAITING'?'Waiting, position '+pos(b):b.status;}
+
+  if(d.check){
+    const b=data.find(x=>x.pnr===$('pn').value.trim().toUpperCase());
+    $('pr').textContent=!b?'No booking with that PNR.':b.status==='WAITING'?'Waiting, position '+pos(b):b.status;
+  }
+
   if(d.seed)api('/api/demo',{action:d.seed}).then(refresh).then(draw).catch(fail);
   if(d.book){form.train=d.book;done=null;location.hash='book';}
-  if(d.cancel){api('/api/cancel',{pnr:d.cancel}).then(refresh).then(()=>{done=null;draw();}).catch(fail);}
-  if(d.route){[q.from,q.to]=d.route.split(' ');search();scrollTo(0,0);}
-  if(d.stops){const el=$('s'+d.stops);el.hidden=!el.hidden;e.target.textContent=el.hidden?'Show stops':'Hide stops';}
+
+  if(d.cancel){
+    api('/api/cancel',{pnr:d.cancel}).then(refresh).then(()=>{
+      done=null;
+      draw();
+    }).catch(fail);
+  }
+
+  if(d.route){
+    [q.from,q.to]=d.route.split(' ');
+    search();
+    scrollTo(0,0);
+  }
+
+  if(d.stops){
+    const el=$('s'+d.stops);
+    el.hidden=!el.hidden;
+    e.target.textContent=el.hidden?'Show stops':'Hide stops';
+  }
 });
+
 addEventListener('hashchange',draw);
 draw();
 refresh().then(draw).catch(()=>{});
-</script></body></html>
+</script>
+</body>
+</html>
