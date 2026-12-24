@@ -1,5 +1,7 @@
 
 """HTTP bridge only. Every algorithm and booking rule runs in the C engine."""
+import gzip
+import hashlib
 import json
 import math
 import os
@@ -8,6 +10,7 @@ import shutil
 import subprocess
 import sys
 import threading
+import time
 import urllib.request
 import urllib.error
 import urllib.parse
@@ -21,6 +24,45 @@ ALLOWED_ORIGINS = {
     for x in os.environ.get('ALLOWED_ORIGINS', '*').split(',')
     if x.strip()
 }
+
+
+CACHE_DIR = os.path.join(ROOT, 'data', 'overpass-cache')
+CACHE_TTL = 7 * 24 * 3600  # railway tracks rarely change
+CACHE_MAX = 5
+CACHE_LOCK = threading.Lock()  # only one visitor downloads from Overpass
+MEMORY = {}  # key -> (saved time, gzipped JSON)
+
+
+def cache_get(key):
+    """Return (saved time, gzipped JSON) or None."""
+    if key not in MEMORY:
+        path = os.path.join(CACHE_DIR, key + '.json.gz')
+        try:
+            with open(path, 'rb') as f:
+                MEMORY[key] = (os.path.getmtime(path), f.read())
+        except OSError:
+            return None
+    return MEMORY[key]
+
+
+def cache_put(key, packed):
+    if key not in MEMORY and len(MEMORY) >= CACHE_MAX:
+        MEMORY.pop(min(MEMORY, key=lambda k: MEMORY[k][0]))
+    MEMORY[key] = (time.time(), packed)
+    try:
+        os.makedirs(CACHE_DIR, exist_ok=True)
+        path = os.path.join(CACHE_DIR, key + '.json.gz')
+        with open(path + '.tmp', 'wb') as f:
+            f.write(packed)
+        os.replace(path + '.tmp', path)
+        files = sorted(
+            (os.path.join(CACHE_DIR, x) for x in os.listdir(CACHE_DIR)),
+            key=os.path.getmtime
+        )
+        for old in files[:-CACHE_MAX]:
+            os.remove(old)
+    except OSError as e:
+        print('Could not save railway cache:', e, flush=True)
 
 
 class Engine:
@@ -167,8 +209,16 @@ engine = Engine(os.environ.get('SMARTRAIL_DATA', 'data/bookings.json'))
 
 class Handler(BaseHTTPRequestHandler):
 
-    def reply(self, code, body, kind='application/json'):
-        data = body.encode() if isinstance(body, str) else json.dumps(body).encode()
+    def accepts_gzip(self):
+        return 'gzip' in self.headers.get('Accept-Encoding', '')
+
+    def reply(self, code, body, kind='application/json', packed=False):
+        if packed:  # body is already gzipped bytes
+            data = body if self.accepts_gzip() else gzip.decompress(body)
+        else:
+            data = body.encode() if isinstance(body, str) else json.dumps(body).encode()
+            if len(data) > 1024 and self.accepts_gzip():
+                data, packed = gzip.compress(data, 5), True
 
         self.send_response(code)
 
@@ -189,6 +239,8 @@ class Handler(BaseHTTPRequestHandler):
             'Content-Type'
         )
         self.send_header('Content-Type', kind + '; charset=utf-8')
+        if packed and self.accepts_gzip():
+            self.send_header('Content-Encoding', 'gzip')
         self.send_header('Content-Length', str(len(data)))
         self.end_headers()
 
@@ -236,6 +288,23 @@ class Handler(BaseHTTPRequestHandler):
             if '[out:json]' not in query:
                 return self.reply(400, {'error': 'Invalid Overpass query format'})
 
+            key = hashlib.sha256(query.encode('utf-8')).hexdigest()
+
+            with CACHE_LOCK:
+                return self.fetch_overpass(query, key)
+
+        except (UnicodeDecodeError, ValueError) as e:
+            return self.reply(
+                400,
+                {'error': 'Invalid Overpass request', 'details': str(e)}
+            )
+
+    def fetch_overpass(self, query, key):
+            saved = cache_get(key)
+
+            if saved and time.time() - saved[0] < CACHE_TTL:
+                return self.reply(200, saved[1], packed=True)
+
             payload = urllib.parse.urlencode(
                 {'data': query}
             ).encode('utf-8')
@@ -264,7 +333,11 @@ class Handler(BaseHTTPRequestHandler):
                         result = response.read(60_000_000)
 
                         # Confirm that the response contains valid JSON.
-                        json.loads(result)
+                        parsed = json.loads(result)
+
+                        # Overpass reports timeouts as HTTP 200 + "remark".
+                        if not parsed.get('elements') or parsed.get('remark'):
+                            raise ValueError('incomplete data from server')
 
                         print(
                             'Railway data loaded from:',
@@ -272,11 +345,9 @@ class Handler(BaseHTTPRequestHandler):
                             flush=True
                         )
 
-                        return self.reply(
-                            response.status,
-                            result.decode('utf-8'),
-                            'application/json'
-                        )
+                        packed = gzip.compress(result, 6)
+                        cache_put(key, packed)
+                        return self.reply(200, packed, packed=True)
 
                 except urllib.error.HTTPError as e:
                     details = e.read().decode(
@@ -320,18 +391,15 @@ class Handler(BaseHTTPRequestHandler):
                         flush=True
                     )
 
+            if saved:  # old data is better than none
+                return self.reply(200, saved[1], packed=True)
+
             return self.reply(
                 502,
                 {
                     'error': 'All Overpass servers are currently unavailable',
                     'details': errors
                 }
-            )
-
-        except (UnicodeDecodeError, ValueError) as e:
-            return self.reply(
-                400,
-                {'error': 'Invalid Overpass request', 'details': str(e)}
             )
 
     def do_OPTIONS(self):
