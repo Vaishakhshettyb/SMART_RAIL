@@ -383,8 +383,8 @@ function initMap(){
     return e;
   };
 
-  async function route(a,b){
-    const res=await api('/api/route',{graph:0,from:ix.get(nearest(a.at,main)),to:ix.get(nearest(b.at,main))});
+  async function route(a,b,from,to){
+    const res=await api('/api/route',{graph:0,from:ix.get(from),to:ix.get(to)});
     const ids=res.path.map(i=>nodeIds[i]);
     const pts=ids.map(i=>pos.get(i));
     const at=res.cumulative;
@@ -393,6 +393,8 @@ function initMap(){
     for(const s of stations){
       let d=300,k;
       pts.forEach((p,i)=>{
+        // 0.003 degrees is just over 300 m: farther points can never match
+        if(Math.abs(p[0]-s.at[0])>0.003||Math.abs(p[1]-s.at[1])>0.003)return;
         const x=dist(s.at,p);
         if(x<d){d=x;k=at[i];}
       });
@@ -424,7 +426,9 @@ function initMap(){
     map.fitBounds(line.getBounds(),{padding:[60,60]});
   }
 
-  async function find(){
+  const found=new Map();
+let latest=0;
+async function find(){
     if(!main||!main.length){
       $('status').textContent='Railway track data is not available yet. Please try again.';
       return;
@@ -436,15 +440,21 @@ function initMap(){
       return;
     }
 
-    const near=s=>dist(s.at,pos.get(nearest(s.at,main)))<3000;
-    let r,why='No connected track found between these stations.';
-
-    try{
-      r=near(a)&&near(b)&&await route(a,b);
-    }catch(e){
-      why=e.message;
+    const mine=++latest,key=a.code+'-'+b.code;
+    let r=found.get(key),why='No connected track found between these stations.';
+    if(!r){
+      $('status').textContent='Finding route…';
+      await new Promise(done=>setTimeout(done,30)); // let the message appear
+      try{
+        const from=nearest(a.at,main),to=nearest(b.at,main);
+        if(dist(a.at,pos.get(from))<3000&&dist(b.at,pos.get(to))<3000){
+          r=await route(a,b,from,to);
+          found.set(key,r);
+        }
+      }catch(e){why=e.message;}
     }
-
+    if(mine!==latest)return; // a newer search replaced this one
+    r=r&&{...r};
     if(r)r.stops=[{...a,km:0},...r.stops.filter(s=>dist(s.at,a.at)>1000&&dist(s.at,b.at)>1000),{...b,km:r.km}];
     else{
       layer.clearLayers();
@@ -466,7 +476,22 @@ function initMap(){
   $('to').value=PICK.findIndex(s=>s.code==='SBC');
 
   // UPDATED LOAD FUNCTION
-  async function load(){
+  async function railData(q){
+  const key=location.origin+'/rail-data?q='+encodeURIComponent(q);
+  let cache;
+  try{
+    cache=await caches.open('smartrail-rail-v1');
+    const hit=await cache.match(key);
+    if(hit&&Date.now()-Number(hit.headers.get('x-saved'))<7*24*3600*1000)return await hit.json();
+  }catch{} // storage unavailable: just download
+  const res=await fetch(`${API_BASE}/api/overpass`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'data='+encodeURIComponent(q)});
+  if(!res.ok)throw Error('OpenStreetMap server replied '+res.status);
+  const body=await res.text(),data=JSON.parse(body);
+  if(cache&&data.elements?.length&&!data.remark)
+    cache.put(key,new Response(body,{headers:{'x-saved':String(Date.now())}})).catch(()=>{});
+  return data;
+}
+async function load(){
     $('retry').hidden=true;
     $('status').textContent='Loading railway track data from OpenStreetMap…';
 
@@ -484,18 +509,10 @@ function initMap(){
       const box='(11.9,73.9,18.1,77.9)';
       const q=`[out:json][timeout:180];(way["railway"="rail"][!"service"]${box};node["railway"~"^(station|halt)$"]["station"!="subway"]${box};);out body;>;out skel qt;`;
 
-      const res=await fetch(`${API_BASE}/api/overpass`,{
-        method:'POST',
-        headers:{'Content-Type':'application/x-www-form-urlencoded'},
-        body:'data='+encodeURIComponent(q)
-      });
-
-      if(!res.ok)throw Error('OpenStreetMap server replied '+res.status);
-
-      const data=await res.json();
+      const data=await railData(q);
       const elements=data.elements||[];
-
       if(!elements.length)throw Error('No railway data was returned by OpenStreetMap.');
+      found.clear();
 
       pos.clear();
       ix.clear();
