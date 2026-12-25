@@ -1,5 +1,6 @@
 # SmartRail (C engine)
-## Windows setup
+## Windows setup'
+Deployed Website link https://smartrail01.vercel.app/
 1. Install Python 3.9+ (tick "Add to PATH") and MSYS2 from msys2.org.
 2. In the "MSYS2 UCRT64" terminal: `pacman -S mingw-w64-ucrt-x86_64-gcc`
 3. In that terminal, inside this folder, compile (a prebuilt smartrail.exe is included):
